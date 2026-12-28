@@ -1,0 +1,206 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Happy Jar</title>
+<meta name="claude:search" content="A cute animated memory jar, also called a gratitude or good things jar. Write a paper chit whenever something good happens, watch it drop into a smiling 3D-style jar, then open the jar to read them at the end of the year.">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--paper:#efe8da;--card:#f8f4ea;--ink:#5a4636;--line:#a8755a;--lav:#cfc6d9;--sage:#8a9a6b;--pop:#c9879a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--paper) repeating-linear-gradient(0deg,#8b73550d 0 1px,transparent 1px 4px);color:var(--ink);font:500 1.2rem 'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,#8b73550d 0 1px,transparent 1px 4px)}
+h1{font:400 clamp(3rem,13vw,5rem) 'Pinyon Script',cursive;margin:0}
+h2{font:400 2.4rem 'Pinyon Script',cursive;margin:4px}
+p{margin:8px 12px}
+main{position:relative;max-width:540px;margin:auto;padding:30px 16px 190px}
+.frame{position:relative;background:var(--card);border:2px solid var(--line);border-radius:26px;padding:24px 8px;margin:18px 10px;box-shadow:0 14px 30px #5a46362e}
+.frame:before{content:"";position:absolute;inset:-14px;z-index:-1;background:radial-gradient(circle,var(--card) 11px,var(--line) 12px 13px,transparent 14px) 0 0/28px 28px round}
+.frame{z-index:1}.frame:after{content:"";position:absolute;inset:8px;border:1.5px dashed var(--line);border-radius:18px;pointer-events:none}
+.vine{position:absolute;top:0;width:110px;z-index:3;pointer-events:none;transform-origin:top;animation:sway 6s ease-in-out infinite}
+.vine.r{right:0;scale:-1 1;animation-delay:-3s}.vine.l{left:0}
+@keyframes sway{50%{rotate:2.5deg}}
+#meadow{position:fixed;bottom:0;left:0;width:100%;height:180px;pointer-events:none}
+#meadow g{transform-box:fill-box;transform-origin:bottom;animation:sway 5s ease-in-out infinite}
+#scene{perspective:700px;height:370px;cursor:pointer;position:relative;z-index:2}
+#tilt{height:100%;transition:transform .2s}
+#scene svg{width:290px;max-width:100%;height:100%;overflow:visible;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 16px 12px #0003)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.wiggle svg{animation:wig .6s 2!important}
+@keyframes wig{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.eye{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes blink{96%{transform:scaleY(.1)}}
+button,input,select,textarea{font:inherit;color:var(--ink);border-radius:30px;border:1.5px solid var(--line);background:var(--card);padding:8px 18px}
+button{cursor:pointer;font-weight:700;margin:6px;position:relative;z-index:2}
+button:hover{translate:0 -2px}
+button.main{background:var(--lav)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px dashed var(--pop);outline-offset:3px}
+dialog{overflow:visible;border:6px double var(--line);border-radius:36px;background:var(--card);color:var(--ink);width:min(90vw,420px);text-align:center;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+dialog:before{content:"";position:absolute;top:-26px;left:calc(50% - 30px);width:60px;height:36px;border-radius:6px 6px 12px 12px;background:linear-gradient(#f0d58a,#a57c2c)}
+dialog::backdrop{background:#2f2a2299}
+@keyframes pop{from{transform:scale(.6) rotate(-5deg)}}
+textarea{width:100%;min-height:110px;border-radius:18px}
+.sw{width:36px;height:36px;padding:0}
+.sw[aria-pressed=true]{outline:3px solid var(--pop)}
+#paper{color:#4a3a2e;padding:24px 16px;border-radius:30px;border:2px dashed #fff;min-height:150px;font-size:1.5rem;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .5s}
+.fly{position:fixed;z-index:5;pointer-events:none;font-size:1.6rem;animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+.drop{animation:drop .9s cubic-bezier(.5,0,.6,1.5)}
+@keyframes drop{from{translate:0 -260px;rotate:200deg}}
+
+.frame,.frame:before,.frame:after{all:unset}
+.frame{display:block;position:relative;z-index:1;margin:8px 0}
+body{background:linear-gradient(#cfe0f5,#f3d9ea 45%,#fdeccf 75%,#dbe9c4) fixed}
+body:before{display:none}
+.w{position:fixed;pointer-events:none;z-index:0}
+.bf{width:44px;z-index:3;animation:flit 18s ease-in-out infinite}
+.bf path{transform-origin:22px 20px;animation:flap .35s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.3)}}
+@keyframes flit{25%{translate:30vw -12vh;rotate:20deg}50%{translate:55vw 8vh;rotate:-15deg}75%{translate:20vw 18vh;rotate:10deg}}
+.petal{top:-30px;animation:fall linear infinite}
+@keyframes fall{to{translate:80px 110vh;rotate:540deg}}
+.star{color:#fff6c9;text-shadow:0 0 10px #ffd86b;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2;scale:.5;rotate:90deg}}
+#rainbow{top:20px;left:50%;translate:-50% 0;width:min(100vw,640px);opacity:.55}
+.critter{bottom:16px;font-size:2.4rem;animation:hop 2.2s ease-in-out infinite}
+@keyframes hop{50%{translate:0 -18px;rotate:-8deg}}
+#snail{animation:crawl 45s linear infinite;bottom:2px;left:-60px}
+@keyframes crawl{to{translate:115vw 0}}
+h1 span{display:inline-block;white-space:pre;animation:wave 3s ease-in-out infinite}
+@keyframes wave{50%{translate:0 -8px;color:#b4628a}}
+#meadow{height:100px}
+#rainbow{top:0;opacity:.35;-webkit-mask-image:linear-gradient(#000 40%,transparent 95%);mask-image:linear-gradient(#000 40%,transparent 95%)}
+#scene{height:clamp(220px,46vh,370px)}
+main{padding-top:8px;padding-bottom:120px}
+.frame{margin:0}
+:root{--paper:#252a24;--card:#333a31;--ink:#f1e9da;--line:#c99a7c;--lav:#554d66}
+body{background:linear-gradient(#171a3d,#3d2b5c 55%,#5c3f63 80%,#263a33) fixed}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<svg class="vine l" viewBox="0 0 110 330" aria-hidden="true"></svg><svg class="vine r" viewBox="0 0 110 330" aria-hidden="true"></svg>
+<svg id="meadow" viewBox="0 0 600 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<main>
+<div class="frame">
+<h1>My Happy Jar</h1>
+<p id="status" aria-live="polite">Fetching your jar…</p>
+<div id="scene" aria-label="Your jar. Tap to make it wiggle">
+<div id="tilt"><svg viewBox="0 0 260 320">
+<defs><radialGradient id="g" cx=".3" cy=".35" r=".8"><stop stop-color="#fff" stop-opacity=".75"/><stop offset=".6" stop-color="#bdf" stop-opacity=".25"/><stop offset="1" stop-color="#76b" stop-opacity=".55"/></radialGradient></defs>
+<path id="body" d="M65 60Q65 80 40 100Q22 116 22 150V260Q22 305 75 305H185Q238 305 238 260V150Q238 116 220 100Q195 80 195 60Z" fill="url(#g)" stroke="var(--ink)" stroke-width="5"/>
+<g id="chits"></g>
+<path d="M42 140Q38 200 46 255" stroke="#fff" stroke-width="12" stroke-linecap="round" fill="none" opacity=".8"/>
+<g fill="#3b1d4e"><circle class="eye" cx="98" cy="168" r="10"/><circle class="eye" cx="162" cy="168" r="10"/></g>
+<path d="M115 186Q130 204 145 186" fill="none" stroke="#3b1d4e" stroke-width="5" stroke-linecap="round"/>
+<g fill="#ff7fb0" opacity=".65"><ellipse cx="74" cy="189" rx="15" ry="9"/><ellipse cx="186" cy="189" rx="15" ry="9"/></g>
+<rect x="56" y="30" width="148" height="34" rx="14" fill="#c9a15a" stroke="var(--ink)" stroke-width="5"/>
+<path d="M130 60Q85 35 88 68Q95 85 130 62Q165 85 172 68Q175 35 130 60" fill="#c9879a" stroke="var(--ink)" stroke-width="4"/>
+</svg></div></div>
+</div>
+<button class="main" id="add" disabled>Add a good thing</button>
+<button id="open" disabled>Open the jar</button>
+<p><label>Jar of <select id="year"></select></label></p>
+</main>
+<dialog id="write">
+<h2>What made you smile?</h2>
+<textarea id="text" maxlength="400" aria-label="Your good thing" placeholder="Today something lovely happened…"></textarea>
+<p><label>When? <input type="date" id="date"></label></p>
+<div id="colors"></div>
+<p id="err" role="alert"></p>
+<button class="main" id="save">Drop it in</button><button data-close>Not now</button>
+</dialog>
+<dialog id="read">
+<h2 id="count"></h2>
+<div id="paper"></div>
+<p id="confirm" role="alert"></p>
+<button class="main" id="next">Pick another</button><button id="del">Throw away</button><button data-close>Close the lid</button>
+</dialog>
+<script>
+const $=i=>document.getElementById(i),C=['#f3e2a9','#ecc4cc','#c8d6b5','#c3d6dc','#d8cde4'],NOW=new Date();
+let chits=[],store,color=C[0],queue=[],cur,sure=false;
+const today=new Date(NOW-NOW.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const inYear=()=>chits.filter(c=>c.date.startsWith($('year').value));
+function render(fresh){
+ const ys=[...new Set([today.slice(0,4),...chits.map(c=>c.date.slice(0,4))])].sort().reverse(),v=$('year').value;
+ $('year').replaceChildren(...ys.map(y=>new Option(y)));
+ $('year').value=ys.includes(v)?v:ys[0];
+ const list=inYear(),n=list.length;
+ $('status').textContent=n?n+(n>1?' happy chits':' happy chit')+' tucked inside':'Your jar is empty. Add the first good thing!';
+ $('chits').replaceChildren(...list.slice(-60).map((c,i)=>{
+  const r=document.createElementNS('http://www.w3.org/2000/svg','rect'),x=40+(i%6)*31+(i*7%9),y=280-Math.floor(i/6)*17;
+  Object.entries({x,y,width:30,height:16,rx:3,fill:c.color,stroke:'#4a2a5e','stroke-width':1.5,transform:`rotate(${i*47%50-25} ${x+15} ${y+8})`}).forEach(a=>r.setAttribute(...a));
+  if(c.id===fresh)r.classList.add('drop');return r}));
+ $('add').disabled=false;$('open').disabled=!n;
+}
+function burst(){
+ $('scene').classList.remove('wiggle');void $('scene').offsetWidth;$('scene').classList.add('wiggle');
+ const b=$('scene').getBoundingClientRect();
+ for(let i=0;i<12;i++){const s=document.createElement('span');s.className='fly';s.textContent=['🌸','🌼','🍃','✨'][i%4];
+ s.style.cssText=`left:${b.left+b.width/2}px;top:${b.top+170}px;--x:${Math.cos(i/2)*170}px;--y:${Math.sin(i/2)*170}px`;
+ document.body.append(s);setTimeout(()=>s.remove(),1300)}
+}
+document.querySelectorAll('.vine').forEach(v=>{let h='<path d="M20 0Q75 80 35 160T55 320" fill="none" stroke="#5f7446" stroke-width="3"/>';
+for(let i=0;i<22;i++){const y=i*14+6,x=38+Math.sin(i/2.6)*22+(i%2?17:-17);h+=`<path transform="translate(${x} ${y}) rotate(${i%2?-35:35}) scale(${1.15-i/40})" d="M0-14C18-16 20 6 0 18C-20 6-18-16 0-14Z" fill="${['#4f6b35','#789150','#96a866'][i%3]}"/>`}v.innerHTML=h});
+function meadow(){const w=Math.round(innerWidth*180/100);let f='';for(let i=0;i<w/34;i++){const x=i*34+(i*7%17),y=60+i*53%90,c=['#e8b4bf','#f4eee0','#b9a7cf','#ecc978'][i%4];
+f+=`<g style="animation-delay:-${i%5}s"><path d="M${x} 180Q${x+10} ${y+50} ${x} ${y}" fill="none" stroke="#8a9a6b" stroke-width="2"/>`;
+for(let k=0;k<5;k++)f+=`<ellipse cx="${x}" cy="${y-7}" rx="4.5" ry="8" fill="${c}" transform="rotate(${k*72} ${x} ${y})"/>`;
+f+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#b8862f"/></g>`}$('meadow').setAttribute('viewBox',`0 0 ${w} 180`);$('meadow').innerHTML=f}
+meadow();addEventListener('resize',meadow);
+
+C.forEach((c,i)=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.ariaLabel='Paper color '+(i+1);b.ariaPressed=!i;
+ b.onclick=()=>{color=c;[...$('colors').children].forEach(x=>x.ariaPressed=x===b)};$('colors').append(b)});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('scene').onclick=burst;
+$('scene').onpointermove=e=>{const b=$('scene').getBoundingClientRect();$('tilt').style.transform=`rotateY(${((e.clientX-b.left)/b.width-.5)*30}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*16}deg)`};
+$('scene').onpointerleave=()=>$('tilt').style.transform='';
+$('year').onchange=()=>render();
+$('add').onclick=()=>{$('date').value=today;$('err').textContent='';$('write').showModal()};
+$('save').onclick=async()=>{
+ const text=$('text').value.trim(),date=$('date').value;
+ if(!text||!date){$('err').textContent='Write something and pick a date first.';return}
+ const c={id:Date.now()+''+Math.floor(Math.random()*1e4),text,date,color};
+ $('save').disabled=true;
+ try{await store.set(c);chits=[...chits.filter(x=>x.id!==c.id),c];$('text').value='';$('write').close();$('year').value=date.slice(0,4);render(c.id);$('year').value=date.slice(0,4);render(c.id);burst()}
+ catch(e){$('err').textContent='That chit did not save. Try again.'}
+ $('save').disabled=false;
+};
+function draw(){
+ if(!queue.length)queue=inYear().sort(()=>Math.random()-.5);
+ cur=queue.pop();sure=false;$('confirm').textContent='';$('del').textContent='Throw away';
+ if(!cur){$('read').close();return}
+ $('count').textContent=new Date(cur.date+'T12:00').toLocaleDateString('en',{day:'numeric',month:'long',year:'numeric'});
+ const p=$('paper');p.textContent=cur.text;p.style.background=cur.color;p.style.animation='none';void p.offsetWidth;p.style.animation='';
+}
+$('open').onclick=()=>{queue=[];draw();$('read').showModal();burst()};
+$('next').onclick=draw;
+$('del').onclick=async()=>{
+ if(!sure){sure=true;$('del').textContent='Yes, throw it away';$('confirm').textContent='This chit will be gone for good.';return}
+ try{await store.del(cur.id);chits=chits.filter(x=>x.id!==cur.id);queue=queue.filter(x=>x.id!==cur.id);render();draw()}
+ catch(e){$('confirm').textContent='Could not remove it. Try again.'}
+};
+function local(){
+ const K='happy-jar';
+ try{chits=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+ const put=a=>localStorage.setItem(K,JSON.stringify(a));
+ store={set:async c=>put([...chits,c]),del:async id=>put(chits.filter(x=>x.id!==id))};
+ render();$('status').textContent+=' (saved only in this browser)';
+}
+const W=(cls,html,style)=>{const e=document.createElement('div');e.className='w '+cls;e.innerHTML=html;e.style.cssText=style;e.ariaHidden=true;document.body.prepend(e);return e};
+const R=n=>Math.random()*n;
+for(let i=0;i<22;i++)W('star','✦',`left:${R(96)}%;top:${R(70)}%;font-size:${10+R(16)}px;animation-delay:-${R(3)}s`);
+for(let i=0;i<16;i++)W('petal',`<svg width="16" height="20"><path d="M8 0C20 6 14 20 8 20S-4 6 8 0" fill="${['#f4b6c6','#fff4ee','#d9c2ee'][i%3]}"/></svg>`,`left:${R(100)}%;animation-duration:${9+R(9)}s;animation-delay:-${R(18)}s`);
+['#f29bb7','#a99be0','#f5bd62','#86c5da'].forEach((c,i)=>W('bf',`<svg viewBox="0 0 44 40" width="44"><path fill="${c}" d="M22 20C10-6-6 8 8 21C-2 34 14 44 22 24C30 44 46 34 36 21C50 8 34-6 22 20Z"/><rect x="20.5" y="10" width="3" height="22" rx="2" fill="#4a3a2e"/></svg>`,`left:${5+i*12}%;top:${12+i*19}%;animation-delay:-${i*4.5}s`));
+[['🐇','left:5%'],['🍄','left:19%;animation-delay:-1s'],['🐸','right:18%;animation-delay:-.6s'],['🦔','right:4%;animation-delay:-1.5s']].forEach(a=>W('critter',a[0],a[1]));
+W('','<span style="display:inline-block;scale:-1 1;font-size:2rem">🐌</span>','').id='snail';
+const h=document.querySelector('h1');h.ariaLabel=h.textContent;h.innerHTML=[...h.textContent].map((c,i)=>`<span style="animation-delay:${i*.12}s">${c}</span>`).join('');
+let last=0;addEventListener('pointermove',e=>{if(e.timeStamp-last<70||matchMedia('(prefers-reduced-motion:reduce)').matches)return;last=e.timeStamp;
+const t=W('fly',['✨','🌸','⭐','🍃'][R(4)|0],`left:${e.clientX}px;top:${e.clientY}px;--x:${R(60)-30}px;--y:${30+R(40)}px;font-size:1rem`);setTimeout(()=>t.remove(),1200)});
+(async()=>{
+ let db,id;
+ try{if(window.claude){db=await claude.use('db');const u=await claude.use('user');id=u&&await u.id()}}catch(e){}
+ if(!db||!id)return local();
+ const col=db.collection('data/users/'+id);
+ store={set:c=>col.doc(c.id).set(c),del:i=>col.doc(i).delete()};
+ const t=setTimeout(()=>$('status').textContent='Your jar is taking a while. Please check your connection.',10000);
+ col.onSnapshot(s=>{clearTimeout(t);chits=s.docs.map(d=>({...d.data()})).sort((a,b)=>a.id.localeCompare(b.id));render()},()=>{clearTimeout(t);$('status').textContent='Could not load your jar. Reopen the page to try again.'});
+})();
+</script>
